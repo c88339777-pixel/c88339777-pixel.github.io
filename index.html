@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVENGERS STUDY COMMAND CENTER</title>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#37352f;--mute:#787774;--line:#e9e9e7;--hov:#f1f1ef;--acc:#2383e2;--ok:#2383e2;--red:#eb5757;--inp:transparent;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--card:#202020;--ink:#ebebea;--mute:#9b9a97;--line:#2f2f2f;--hov:#262626;--acc:#529cca;--ok:#529cca;--red:#ff7369;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#191919;--card:#202020;--ink:#ebebea;--mute:#9b9a97;--line:#2f2f2f;--hov:#262626;--acc:#529cca;--ok:#529cca;--red:#ff7369;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.6}
+#app{max-width:720px;margin:0 auto;padding:24px 16px 96px}
+#app.wide{max-width:1000px}
+.muted{color:var(--mute);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;font-weight:700;line-height:1.3}
+h1::before{content:"🛡️ "}
+.card{background:transparent;border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px}
+#app>.card:first-child{border:0;padding:0 0 4px;margin-bottom:12px}
+.card:has(.task){border:0;padding:0}
+.chip{display:inline-block;border-radius:4px;padding:0 8px;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.7}
+.goal{background:var(--hov);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer}
+.bar{height:4px;border-radius:4px;background:var(--hov);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.days{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.day{flex:1;min-width:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mute);padding:6px 0;font:inherit;font-size:11px;cursor:pointer;text-align:center}
+.day b{display:block;font-size:13px;font-weight:600}
+.day.on{color:var(--ink);border-bottom-color:var(--ink)}
+.day.today b::after{content:" •";color:var(--acc)}
+.sn{display:none}
+@media(max-width:520px){.fn{display:none}.sn{display:inline}}
+.task{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);border-radius:4px}
+.task:last-child{border:0}
+.task.done .tb{opacity:.45;text-decoration:line-through}
+.chk{width:20px;height:20px;border-radius:4px;border:1.5px solid var(--mute);background:transparent;color:transparent;font-size:13px;line-height:1;cursor:pointer;flex:none;padding:0}
+.task.done .chk{background:var(--acc);border-color:var(--acc);color:#fff}
+.tm{font-size:12px;color:var(--mute);text-align:center;min-width:42px;line-height:1.5}
+.tb{flex:1;min-width:0}
+.task .tb>.muted{display:inline;margin-inline-start:6px;font-size:12px}
+.play{border:0;background:transparent;color:var(--mute);width:28px;height:28px;border-radius:4px;cursor:pointer;flex:none;padding:0;font-size:12px}
+.play:hover,.btn:hover,.goal:hover{background:var(--hov)}
+.task.rest{padding:2px 4px;opacity:.5}
+.task.rest .chk,.task.rest .play,.task.rest .chip{display:none}
+.task.rest::before,.task.rest::after{content:"";width:20px;flex:none}
+.task.rest .tm br{display:none}.task.rest .tm{min-width:auto;font-size:11px;display:flex;gap:4px;white-space:nowrap}
+.task.rest .tb{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task.rest .tb>.muted{display:none}
+button,select,input{font:inherit;color:var(--ink)}
+input,select{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(35,131,226,.2)}
+.edit .task{flex-wrap:wrap}
+.edit .task input[type=text]{flex:1 1 100%}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{opacity:.9;background:var(--acc)}
+.btn.x{color:var(--red);padding:5px 9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.center{text-align:center}
+.big{font-size:60px;font-weight:700;letter-spacing:1px;direction:ltr;font-variant-numeric:tabular-nums}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;padding:10px 4px;border-radius:6px;color:var(--mute);font-size:13px;cursor:pointer}
+nav button.on{color:var(--ink);font-weight:700;background:var(--hov)}
+svg{width:100%;height:auto;direction:ltr}
+.gl{stroke:var(--line);stroke-width:1}.ax{fill:var(--mute);font-size:9px}
+.lg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ent{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.sb .bar{flex:1;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.cols>*{min-width:0}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}}
+.ex{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;margin:0}
+.ex:last-child{border:0}
+.ex.past{opacity:.5}
+.banner{background:var(--hov);border:0;border-radius:6px}
+/* colorful accents: each subject gets its own color */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--acc:#4f6df5;--ok:#4f6df5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#8aa0ff;--ok:#8aa0ff}}
+#app>.card:first-child{background:color-mix(in srgb,var(--acc) 9%,transparent);padding:14px;border-radius:14px}
+.bar{height:6px}.bar i{background:linear-gradient(90deg,#2e86de,#9b51e0,#e4572e)}
+.day.on{color:var(--acc);border-bottom-color:var(--acc)}
+.task:not(.rest){border-bottom:0;border-inline-start:4px solid var(--c,#888);border-radius:10px;margin-bottom:6px;padding:8px 10px;background:color-mix(in srgb,var(--c,#888) 9%,transparent)}
+.edit .task:not(.rest){background:color-mix(in srgb,var(--c,#888) 6%,transparent)}
+.task:not(.rest) .chk{border-color:var(--c,#888)}
+.task.done .chk{background:var(--c,#888);border-color:var(--c,#888)}
+.task.done{opacity:.6}
+.chip{font-weight:700}
+.btn.pri{background:linear-gradient(135deg,#4f6df5,#9b51e0);border-color:transparent}
+.ex{border:0;border-inline-start:4px solid #e4572e;border-radius:10px;padding:8px 12px;margin-top:8px;background:color-mix(in srgb,#e4572e 8%,transparent)}
+.banner{background:color-mix(in srgb,#e4572e 10%,transparent)}
+nav button.on{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+/* hero theme v2: navy, soft and round, more spacing */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1228;--card:#0f1a3a;--ink:#eef2fb;--mute:#9fb0d0;--line:rgba(255,255,255,.08);--hov:rgba(255,255,255,.07);--acc:#7aa2ff;--ok:#7aa2ff;--red:#ff6b74}
+html,body{background:#0a1228}
+body{background:linear-gradient(180deg,#0a1228 0%,#0d1838 100%)}
+#app{padding:22px 16px 112px}
+.card{background:var(--card);border:0;border-radius:22px;padding:16px;margin-bottom:18px}
+.card:has(.task){background:transparent;padding:0}
+#app>.card:first-child{padding:18px;border-radius:26px;background:linear-gradient(135deg,#17389a 0%,#0e2159 60%,#0b1a45 100%);position:relative;overflow:hidden}
+#app>.card:first-child::after{content:"";position:absolute;left:-55px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(224,58,62,.4) 0 14px,rgba(255,255,255,.16) 14px 24px,rgba(80,130,255,.3) 24px 38px);opacity:.4;pointer-events:none}
+#app>.card:first-child>*{position:relative;z-index:1}
+h1::before{content:"★ ";color:#ff5a64}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.14)}
+.bar i{background:linear-gradient(90deg,#e03a3e,#f3f6ff 55%,#3b78ff);border-radius:99px}
+.goal{background:linear-gradient(135deg,#e03a3e,#b8232f);color:#fff;border:0;border-radius:999px;padding:6px 14px}
+.days{gap:6px;border:0;margin:6px 0 18px}
+.day{border:0;border-radius:999px;background:rgba(255,255,255,.06);padding:8px 0;color:var(--mute)}
+.day.on{background:linear-gradient(135deg,#e03a3e,#b8232f);color:#fff;border:0}
+.day.today b::after{color:#ffd166}
+.task:not(.rest){border:0;border-radius:20px;margin-bottom:12px;padding:14px;background:color-mix(in srgb,var(--c,#888) 14%,#0f1a3a)}
+.edit .task:not(.rest){background:color-mix(in srgb,var(--c,#888) 14%,#0f1a3a)}
+.task.rest{padding:2px 8px;margin:2px 0 12px;opacity:.55;border:0}
+.task.rest::before,.task.rest::after{width:28px}
+.chk{width:28px;height:28px;border-radius:50%;border:2px solid var(--c,#888);font-size:15px}
+.task.done .chk{background:var(--c,#888);border-color:var(--c,#888);color:#fff}
+.task.done{opacity:.55}
+.play{background:rgba(255,255,255,.08);color:var(--ink);border-radius:50%;width:32px;height:32px}
+.chip{border-radius:999px;padding:1px 10px}
+.btn{border:0;border-radius:999px;background:rgba(255,255,255,.08);padding:9px 18px}
+.btn.pri{background:linear-gradient(135deg,#2f6bff,#1e4fd0);color:#fff}
+.btn.x{color:#ff8a92;padding:6px 12px}
+input,select{border:0;background:rgba(255,255,255,.08);border-radius:14px;padding:9px 12px}
+.row{gap:10px;margin-top:14px}
+.ex{border:0;border-radius:18px;padding:12px 14px;margin-top:12px;background:rgba(224,58,62,.14)}
+.banner{background:rgba(224,58,62,.14);border-radius:18px}
+nav{inset:auto 14px calc(10px + env(safe-area-inset-bottom,0px)) 14px;max-width:520px;margin:0 auto;border:1px solid rgba(255,255,255,.1);border-radius:30px;background:#101a3a;padding:6px}
+nav button{border-radius:24px}
+nav button.on{background:linear-gradient(135deg,#e03a3e,#b8232f);color:#fff}
+.big{color:#fff}
+.sb .bar{height:8px}
+
+/* hero squad: character accents */
+.hero-squad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:14px;position:relative;z-index:2}
+.hero-unit{min-width:0;text-align:center;padding:9px 4px 8px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.hero-unit .hero-icon{display:block;font-size:21px;line-height:1.3;margin-bottom:3px}
+.hero-unit b{display:block;font-size:11px;white-space:nowrap}
+.hero-unit small{display:block;font-size:9px;opacity:.72;white-space:nowrap}
+.hero-loki{border-bottom:3px solid #45b878}
+.hero-thor{border-bottom:3px solid #e5c45c}
+.hero-doom{border-bottom:3px solid #7ba66a}
+.hero-daredevil{border-bottom:3px solid #e04b55}
+.hero-punisher{border-bottom:3px solid #c5cbd8}
+@media(max-width:390px){.hero-squad{gap:4px}.hero-unit{padding:7px 2px}.hero-unit b{font-size:10px}.hero-unit small{font-size:8px}.hero-unit .hero-icon{font-size:18px}}
+
+
+
+/* =========================================================
+   MULTIVERSE COMMAND CENTER — full visual redesign
+   Purely presentational: planner logic and saved data untouched.
+   ========================================================= */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --bg:#070b16;--card:#10182a;--ink:#f2f5fb;--mute:#a5b1c7;
+  --line:rgba(192,208,235,.13);--hov:rgba(255,255,255,.075);
+  --acc:#d5b15c;--ok:#7bbd91;--red:#f05a62;color-scheme:dark;
+}
+html,body{min-height:100%;background:#070b16}
+body{
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(35,105,75,.22),transparent 28rem),
+  radial-gradient(ellipse at 94% 18%,rgba(145,38,49,.19),transparent 26rem),
+  radial-gradient(ellipse at 50% 100%,rgba(30,68,130,.2),transparent 34rem),
+  linear-gradient(155deg,#070b16 0%,#0b1221 48%,#080d18 100%);
+ background-attachment:fixed;
+}
+#app{max-width:790px;padding:24px 17px 120px}
+#app.wide{max-width:1120px}
+/* Main command banner */
+#app>.card:first-child{
+ border:1px solid rgba(213,177,92,.25);border-radius:26px;padding:23px 22px 18px;
+ background:linear-gradient(125deg,rgba(16,35,57,.98),rgba(12,23,42,.98) 52%,rgba(39,19,29,.96));
+ box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);
+ position:relative;overflow:hidden;
+}
+#app>.card:first-child:before{
+ content:"";position:absolute;inset:0 0 auto;height:3px;
+ background:linear-gradient(90deg,#43a879 0 20%,#e5c15d 20% 40%,#85a878 40% 60%,#d84851 60% 80%,#c8d0dc 80% 100%);
+}
+#app>.card:first-child:after{
+ content:"";position:absolute;left:-95px;bottom:-155px;width:300px;height:300px;border-radius:50%;
+ border:1px solid rgba(224,232,245,.1);box-shadow:0 0 0 24px rgba(255,255,255,.018),0 0 0 52px rgba(255,255,255,.014),0 0 0 82px rgba(255,255,255,.01);
+ background:radial-gradient(circle,rgba(216,72,81,.12),transparent 68%);pointer-events:none;
+}
+h1{font-size:clamp(23px,4vw,30px);font-weight:800;letter-spacing:-.5px}
+h1:before{content:"✦ ";color:#e4c36d}
+#app>.card:first-child .muted{color:#b7c5d9}
+#app>.card:first-child .bar{margin-top:18px;height:9px;background:rgba(255,255,255,.1)}
+#app>.card:first-child .bar i{background:linear-gradient(90deg,#43a879,#e5c15d,#d84851);box-shadow:0 0 16px rgba(229,193,93,.35)}
+#app>.card:first-child .chip{border:1px solid rgba(229,193,93,.28);background:rgba(229,193,93,.12)!important;color:#f2d98f!important;padding:4px 11px}
+.squad-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 8px;color:#d8e0ed}
+.squad-heading span{font-size:9px;font-weight:800;letter-spacing:2px;color:#e2c36f}
+.squad-heading i{font-size:10px;font-style:normal;color:#94a6c1}
+.hero-squad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:0}
+.hero-unit{min-width:0;position:relative;overflow:hidden;text-align:center;padding:11px 4px 10px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.07);transition:transform .2s,border-color .2s}
+.hero-unit:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--hero)}
+.hero-unit .hero-icon{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 6px;border-radius:10px;background:color-mix(in srgb,var(--hero) 18%,transparent);color:var(--hero);font-size:20px;font-weight:900;line-height:1}
+.hero-unit b{display:block;font-size:11px;color:#f3f5fa;white-space:nowrap}
+.hero-unit small{display:block;font-size:9px;color:#aab8cd;white-space:nowrap}
+.hero-loki{--hero:#53c18a;border:1px solid rgba(83,193,138,.25)}
+.hero-thor{--hero:#e7c45e;border:1px solid rgba(231,196,94,.25)}
+.hero-doom{--hero:#9aaa76;border:1px solid rgba(154,170,118,.25)}
+.hero-daredevil{--hero:#ed5962;border:1px solid rgba(237,89,98,.25)}
+.hero-punisher{--hero:#c5cfdf;border:1px solid rgba(197,207,223,.25)}
+/* Content cards */
+.card{background:linear-gradient(145deg,rgba(19,29,48,.97),rgba(13,21,36,.97));border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:15px;box-shadow:0 9px 26px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)}
+.card:has(.task){background:transparent;border:0;box-shadow:none;padding:0}
+.cols{gap:17px}
+.cols>.col,.cols>div{min-width:0}
+.cols>div>.card{position:relative}
+.cols>div>.card:first-child{border-top:2px solid rgba(83,193,138,.65)}
+.cols>div:last-child>.card:first-child{border-top:2px solid rgba(237,89,98,.7)}
+.card b{color:#f0f3fa}
+.muted{color:#9cabc2}
+/* Week selector — Loki green, selected day gold */
+.days{gap:7px;border:0;margin:9px 0 17px}
+.day{border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(16,25,43,.9);color:#91a0b8;padding:9px 2px;transition:all .18s}
+.day b{font-weight:700;color:inherit}
+.day.on{border-color:rgba(229,193,93,.55);background:linear-gradient(150deg,rgba(229,193,93,.2),rgba(229,193,93,.07));color:#f2d98f;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.day.today b:after{color:#55c18a}
+/* Study missions — color-coded by subject, with soft depth */
+.task:not(.rest){border:1px solid color-mix(in srgb,var(--c,#888) 30%,transparent);border-inline-start:4px solid var(--c,#888);border-radius:15px;margin-bottom:9px;padding:12px 12px;background:linear-gradient(110deg,color-mix(in srgb,var(--c,#888) 13%,#111b2e),rgba(16,25,43,.96));box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.edit .task:not(.rest){background:color-mix(in srgb,var(--c,#888) 12%,#111b2e)}
+.task .tb{line-height:1.55}
+.task .tb>.muted{display:block;margin:3px 0 0;font-size:11px;color:#9baac0}
+.task.rest{opacity:.62;padding:3px 10px;margin:3px 0 10px}
+.chk{width:27px;height:27px;border-radius:9px;border:1.5px solid var(--c,#888);background:rgba(255,255,255,.035);font-size:14px;transition:all .18s}
+.task.done .chk{background:var(--c,#888);border-color:var(--c,#888);box-shadow:0 0 12px color-mix(in srgb,var(--c,#888) 30%,transparent)}
+.task.done{opacity:.48}
+.play{width:33px;height:33px;border-radius:11px;background:rgba(255,255,255,.07);color:#e8edf7;font-size:12px}
+.play:hover{background:rgba(229,193,93,.18);color:#f2d98f}
+.chip{border-radius:8px;padding:2px 9px;font-size:11px}
+/* Inputs and actions */
+button,select,input{font-family:inherit}
+input,select{background:rgba(5,11,22,.52);border:1px solid rgba(174,193,223,.2);border-radius:11px;color:#edf2fa;padding:9px 11px}
+input:focus,select:focus{border-color:#d8b65f;box-shadow:0 0 0 3px rgba(216,182,95,.13)}
+select option{background:#10182a;color:#f2f5fb}
+.btn{border:1px solid rgba(174,193,223,.16);border-radius:11px;background:rgba(255,255,255,.055);color:#dbe4f3;padding:8px 14px;transition:all .18s}
+.btn:hover{background:rgba(255,255,255,.11);border-color:rgba(229,193,93,.3)}
+.btn.pri{background:linear-gradient(135deg,#b83b48,#7e2636);border:1px solid rgba(255,150,150,.2);color:#fff;box-shadow:0 5px 16px rgba(126,38,54,.28)}
+.btn.pri:hover{background:linear-gradient(135deg,#ca4653,#8e2b3d)}
+.btn.x{color:#ff8990;background:rgba(237,89,98,.08)}
+.goal{background:linear-gradient(135deg,#b58c3e,#80612d);color:#fff;border:0;border-radius:12px;padding:8px 13px;font-weight:700}
+/* Exam cards — Daredevil red alert language */
+.ex{border:1px solid rgba(237,89,98,.18);border-inline-start:3px solid #e6535e;border-radius:13px;padding:12px 13px;margin-top:10px;background:linear-gradient(110deg,rgba(171,47,61,.17),rgba(16,25,43,.65))}
+.ex .chip{background:rgba(237,89,98,.16)!important;color:#ff9aa0!important}
+.ex.past{opacity:.42}
+.banner{border:1px solid rgba(231,196,94,.22);border-radius:15px;background:linear-gradient(110deg,rgba(231,196,94,.12),rgba(16,25,43,.92));padding:14px}
+/* Timer — Thor's lightning chamber */
+.big{font-size:clamp(54px,12vw,76px);font-weight:800;letter-spacing:2px;color:#f4d77d;text-shadow:0 0 24px rgba(231,196,94,.19)}
+#tbar{background:linear-gradient(90deg,#e6c15d,#f5e7a7,#8bb9e8)!important;box-shadow:0 0 15px rgba(231,196,94,.3)}
+#tsub{border-color:rgba(231,196,94,.28)}
+/* Reports — Doom's controlled green instrumentation */
+svg{overflow:visible}
+.gl{stroke:rgba(173,192,220,.15)}
+.ax{fill:#9aabc4}
+.lg .chip{border:1px solid rgba(255,255,255,.09)}
+.sb .bar{background:rgba(255,255,255,.08)}
+.sb .bar i{filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 25%,transparent))}
+.ent{border-bottom-color:rgba(255,255,255,.075);padding:9px 2px}
+/* Punisher monochrome utility strip */
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px)) 12px;max-width:560px;border:1px solid rgba(207,218,234,.16);border-radius:19px;background:rgba(9,15,27,.94);backdrop-filter:blur(18px);box-shadow:0 12px 38px rgba(0,0,0,.4);padding:6px;gap:4px}
+nav button{border-radius:13px;color:#aab6c9;padding:11px 5px;font-size:12px}
+nav button.on{background:linear-gradient(135deg,rgba(197,207,223,.2),rgba(197,207,223,.08));color:#f2f5fb;box-shadow:inset 0 0 0 1px rgba(197,207,223,.16)}
+/* Responsive polish */
+@media(max-width:520px){
+ #app{padding:15px 12px 108px}
+ #app>.card:first-child{padding:19px 14px 15px;border-radius:21px}
+ .hero-squad{gap:5px}
+ .hero-unit{padding:9px 2px 8px;border-radius:12px}
+ .hero-unit .hero-icon{width:28px;height:28px;font-size:17px;border-radius:9px}
+ .hero-unit b{font-size:10px}
+ .hero-unit small{font-size:8px;letter-spacing:-.2px}
+ .squad-heading{margin-top:15px}
+ .day{font-size:10px;padding:8px 1px}
+ .day b{font-size:12px}
+ .task:not(.rest){padding:10px 9px;gap:8px}
+ .tm{min-width:39px;font-size:11px}
+ .card{padding:14px;border-radius:17px}
+ nav{inset-inline:8px}
+ nav button{font-size:11px}
+}
+@media(max-width:360px){.hero-unit small{font-size:7px}.hero-squad{gap:3px}.hero-unit b{font-size:9px}}
+
+
+/* ===== AVENGERS COMMAND: final art direction ===== */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+ --bg:#060b17;--card:#101a2d;--ink:#f4f6fb;--mute:#aab6cb;
+ --line:rgba(190,207,235,.15);--hov:rgba(255,255,255,.08);
+ --acc:#4b8df8;--ok:#63b9a0;--red:#ef5964;color-scheme:dark
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(43,103,190,.27),transparent 34rem),
+  radial-gradient(ellipse at 0% 40%,rgba(35,125,87,.12),transparent 25rem),
+  radial-gradient(ellipse at 100% 60%,rgba(164,42,52,.12),transparent 28rem),
+  linear-gradient(160deg,#050916,#0a1426 52%,#080d18);
+ background-attachment:fixed
+}
+#app{max-width:850px;padding-top:28px}
+#app>.card:first-child{
+ background:
+  linear-gradient(112deg,rgba(9,28,63,.98),rgba(13,31,61,.96) 54%,rgba(40,18,31,.96));
+ border:1px solid rgba(125,166,226,.26);
+ box-shadow:0 22px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.09);
+ padding:26px 24px 21px
+}
+#app>.card:first-child:before{
+ height:4px;
+ background:linear-gradient(90deg,#d33d4a 0 16%,#f2f5fb 16% 33%,#3c79db 33% 50%,#53bd88 50% 66%,#e5c15d 66% 83%,#c5cfdf 83%)
+}
+#app>.card:first-child:after{
+ left:-95px;bottom:-165px;width:330px;height:330px;
+ border:14px solid rgba(216,54,66,.16);
+ box-shadow:0 0 0 13px rgba(240,244,252,.12),0 0 0 28px rgba(58,119,215,.14),0 0 0 46px rgba(255,255,255,.035);
+ background:radial-gradient(circle,rgba(47,111,206,.2),transparent 68%)
+}
+h1:before{content:"🛡 ";color:#e8c45f}
+.squad-heading{margin-top:22px}
+.hero-squad{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.hero-unit{padding:12px 3px 11px;border-radius:16px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.025));}
+.hero-unit .hero-icon{width:35px;height:35px;border-radius:11px}
+.hero-unit b{font-size:11px}
+.hero-unit small{font-size:9px}
+.hero-captain{
+ --hero:#6ea7ff;
+ border:1px solid rgba(110,167,255,.5);
+ background:linear-gradient(155deg,rgba(46,105,195,.28),rgba(255,255,255,.035));
+ box-shadow:0 0 22px rgba(65,130,224,.13),inset 0 1px rgba(255,255,255,.1)
+}
+.hero-captain .hero-icon{
+ color:#fff;
+ background:linear-gradient(145deg,#d74350 0 32%,#f5f6fa 32% 48%,#3478d2 48% 100%);
+ box-shadow:0 0 16px rgba(78,140,235,.25)
+}
+.hero-captain b{color:#e7f0ff}
+.hero-loki{--hero:#53c18a}
+.hero-thor{--hero:#e7c45e}
+.hero-doom{--hero:#9aaa76}
+.hero-daredevil{--hero:#ed5962}
+.hero-punisher{--hero:#c5cfdf}
+.card:not(:first-child){box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)}
+.day{background:linear-gradient(155deg,rgba(22,36,61,.95),rgba(12,22,40,.95));border-color:rgba(173,197,233,.12)}
+.day.on{background:linear-gradient(145deg,rgba(55,105,181,.42),rgba(205,160,70,.12));border-color:rgba(226,190,104,.55);color:#ffe5a0}
+.task:not(.rest){box-shadow:0 7px 18px rgba(0,0,0,.17)}
+.btn.pri{background:linear-gradient(135deg,#347bdc,#234e9c);border-color:rgba(132,178,246,.32);box-shadow:0 6px 20px rgba(35,85,160,.24)}
+.btn.pri:hover{background:linear-gradient(135deg,#438ce9,#2b5cad)}
+.goal{background:linear-gradient(135deg,#bd3545,#852837);border:1px solid rgba(255,170,170,.2);box-shadow:0 5px 17px rgba(140,35,50,.22)}
+#app>.card:first-child .bar i{background:linear-gradient(90deg,#d84450,#f4f5f8 48%,#4389ed 72%,#e5c15d)}
+@media(max-width:600px){
+ #app{padding-top:15px}
+ #app>.card:first-child{padding:20px 13px 16px}
+ .hero-squad{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .hero-unit{padding:10px 3px}
+ .hero-unit .hero-icon{width:31px;height:31px}
+ .hero-unit b{font-size:11px}
+ .hero-unit small{font-size:9px}
+}
+
+
+
+:root{
+ --captain-primary:#397bd4;--captain-secondary:#d94350;--captain-light:#8ebaff;
+ --loki-primary:#42b982;--loki-dark:#145b42;--loki-gold:#d7b65f;
+ --thor-primary:#4c9cf4;--thor-silver:#cbd5e1;--thor-gold:#e7c45e;
+ --doom-primary:#718b68;--doom-metal:#8794a5;
+ --daredevil-primary:#e34d59;--daredevil-dark:#681f2b;
+ --punisher-primary:#c5cfdf;--punisher-dark:#151b26;
+ --background:#060b17;--surface:#101a2d;--text-primary:#f4f6fb;--text-secondary:#aab6cb;--border:rgba(190,207,235,.15)
+}
+.backup-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.backup-tools .btn{font-size:11px;padding:7px 11px}
+
+/* Offline Avengers finish pass */
+.hero-subtitle{font-size:12px;color:#c4d5ef;margin-top:4px;letter-spacing:.2px}
+.hero-captain{transform:translateY(-3px);min-height:94px}
+.hero-unit{min-height:88px}
+.task:not(.rest){min-height:70px}
+.task.done .tb{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+.exam-countdown{font-size:12px;color:#e7c96f;margin-top:7px;font-variant-numeric:tabular-nums}
+.exam-countdown.near{color:#ff9c83}
+.exam-countdown.past{color:#8793a8}
+.exam-countdown.today{color:#ffcf70;font-weight:800}
+.next-exam{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 14px;padding:12px 15px;border:1px solid rgba(231,196,94,.25);border-inline-start:4px solid #e7c45e;border-radius:15px;background:linear-gradient(110deg,rgba(231,196,94,.12),rgba(16,25,43,.94));font-size:12px}
+.next-exam b{color:#f5e8be}.next-label{color:#e7c45e;font-weight:800}.next-exam strong{margin-inline-start:auto;color:#fff}
+.calendar-backdrop{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.68);align-items:center;justify-content:center;padding:18px}
+.calendar-backdrop.show{display:flex}
+.calendar-panel{width:min(100%,360px);border:1px solid rgba(120,160,220,.28);border-radius:20px;padding:16px;background:#101a2d;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.cal-head,.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cal-head b{color:#f4d98c}.cal-head button{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#1b2b46;color:white;font-size:24px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.cal-week{margin-bottom:6px;color:#9eafc9;font-size:12px}
+.cal-day{min-height:40px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.04);color:#edf3ff}
+.cal-day.selected{background:#2f68b6;border-color:#85b5ff;color:#fff}
+.cal-foot{justify-content:flex-end;margin:14px 0 0}
+.jalali-date{min-width:120px}
+@media(max-width:520px){
+ .hero-captain{transform:none}
+ .next-exam{gap:6px;padding:10px 12px}
+ .calendar-panel{padding:13px}
+ .cal-day{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Performance pass: reduce expensive paints on mobile */
+body{
+  background:linear-gradient(180deg,#07101f 0%,#0a1426 55%,#080d18 100%) !important;
+  background-attachment:scroll !important;
+}
+#app>.card:first-child,
+.card:not(:first-child),
+.task:not(.rest),
+.hero-unit,
+.hero-captain,
+.btn.pri,
+.goal,
+nav{
+  box-shadow:none !important;
+}
+nav{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  background:#0a1426 !important;
+}
+#app>.card:first-child{
+  background:linear-gradient(120deg,#102a50,#111d35 65%,#241a2b) !important;
+}
+.task:not(.rest){
+  background:rgba(255,255,255,.055) !important;
+}
+.hero-unit{
+  background:rgba(255,255,255,.045) !important;
+  transition:none !important;
+}
+.day,.btn,.goal,.chk,.play,.bar i{
+  transition:none !important;
+}
+html{scroll-behavior:auto !important}
+
+
+/* LIQUID-GLASS INSPIRED SKIN — GPU-friendly, no large-area backdrop filters */
+:root{
+  --glass-line:rgba(190,215,255,.16);
+  --glass-hi:rgba(255,255,255,.075);
+  --glass-low:rgba(255,255,255,.025);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(46,105,190,.17),transparent 38%),
+    radial-gradient(ellipse at 92% 28%,rgba(111,62,148,.12),transparent 34%),
+    linear-gradient(180deg,#07101f 0%,#091426 55%,#070d18 100%) !important;
+  background-attachment:scroll !important;
+}
+.card:not(:has(.task)){
+  background:linear-gradient(145deg,rgba(27,43,67,.76),rgba(12,23,40,.78)) !important;
+  border:1px solid var(--glass-line) !important;
+  border-top-color:rgba(235,245,255,.22) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055) !important;
+}
+#app>.card:first-child{
+  background:
+    linear-gradient(125deg,rgba(34,75,133,.88),rgba(17,34,65,.9) 58%,rgba(48,30,62,.84)) !important;
+  border:1px solid rgba(207,226,255,.2) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.hero-unit,.goal,.btn:not(.pri),input,select,textarea{
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035)) !important;
+  border:1px solid rgba(205,224,255,.15) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.task:not(.rest){
+  background:linear-gradient(100deg,rgba(255,255,255,.055),rgba(255,255,255,.025)) !important;
+  border:1px solid rgba(205,224,255,.075) !important;
+}
+nav{
+  background:linear-gradient(135deg,rgba(19,34,57,.97),rgba(9,18,33,.97)) !important;
+  border:1px solid rgba(214,231,255,.2) !important;
+  border-top-color:rgba(255,255,255,.28) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+nav button.on{
+  background:linear-gradient(135deg,rgba(111,157,255,.28),rgba(95,118,204,.15)) !important;
+  box-shadow:inset 0 0 0 1px rgba(190,211,255,.2) !important;
+}
+.btn.pri{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+.day.on{
+  background:linear-gradient(180deg,rgba(130,164,255,.14),rgba(130,164,255,.035)) !important;
+  border-radius:10px !important;
+}
+.hero-unit,.goal,.btn,.day,.task,nav button{
+  transition:none !important;
+}
+html{scroll-behavior:auto !important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#091426">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+
+</head>
+<body>
+<div id="app"><div class="card muted">در حال بارگذاری برنامه…</div></div>
+<nav id="nav"></nav>
+<script>
+const $ = s => document.querySelector(s);
+const FA = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const toEn = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 8);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const SUBJ = {'ریاضی':'#e4572e','زیست':'#2e9e5b','فیزیک':'#2e86de','شیمی':'#9b51e0','ادبیات':'#c79100','عربی':'#c2185b','دین و زندگی':'#00897b','زبان':'#5c6bc0','ماز':'#0097a7','جغرافیا':'#8d6e63','فارسی':'#ad8b00','استراحت':'#90a4ae','سایر':'#78909c'};
+const DAYS = ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const todayIdx = () => (new Date().getDay() + 1) % 7;
+const wk = () => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - todayIdx()); return iso(d); };
+const isRest = t => t.s === 'استراحت';
+const opts = cur => Object.keys(SUBJ).map(s => `<option ${s === cur ? 'selected' : ''}>${s}</option>`).join('');
+
+let db, ref, data = null, canEdit = false, loaded = false, editing = false, tab = 'plan', sel = todayIdx(), saveTimer, lastLocal = 0, ac;
+const T = {total: 25*60000, rem: 25*60000, end: 0, run: false, subj: 'ریاضی', task: null};
+
+
+/* ===== Jalali calendar + lightweight exam countdown ===== */
+const jalFmt = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', {timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
+function jalParts(isoStr) {
+  const [y,m,d] = String(isoStr).split('-').map(Number);
+  const p = Object.fromEntries(jalFmt.formatToParts(new Date(Date.UTC(y,m-1,d,12))).map(x=>[x.type,x.value]));
+  return {y:+p.year,m:+p.month,d:+p.day};
+}
+function faDate(v) {
+  if (!v) return '';
+  const p = jalParts(v);
+  return FA(String(p.y).padStart(4,'0')+'/'+String(p.m).padStart(2,'0')+'/'+String(p.d).padStart(2,'0'));
+}
+function faShortDate(v) {
+  if (!v) return '';
+  const p = jalParts(v);
+  const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+  return FA(p.d)+' '+months[p.m-1];
+}
+function faFullDate(d) {
+  return new Intl.DateTimeFormat('fa-IR-u-ca-persian', {weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(d);
+}
+function jalaliToISO(v) {
+  if (!v) return '';
+  const a=toEn(v).trim().replace(/[.-]/g,'/').split('/');
+  if(a.length!==3) return '';
+  const jy=+a[0], jm=+a[1], jd=+a[2];
+  if(!jy || jm<1 || jm>12 || jd<1 || jd>31) return '';
+  const start=Date.UTC(jy+621,2,15,12)+(jm-1)*30*86400000-10*86400000;
+  for(let i=0;i<65;i++){
+    const dt=new Date(start+i*86400000);
+    const yy=dt.getUTCFullYear(), mm=dt.getUTCMonth()+1, dd=dt.getUTCDate();
+    const iso0=yy+'-'+pad(mm)+'-'+pad(dd), p=jalParts(iso0);
+    if(p.y===jy && p.m===jm && p.d===jd) return iso0;
+  }
+  return '';
+}
+let calTarget=null, calYear=0, calMonth=0;
+function openCalendar(target) {
+  const input = target==='gd' ? document.getElementById('gd') : document.querySelector('#'+CSS.escape(target)+' [data-ek="d"]');
+  if(!input) return;
+  calTarget=input;
+  const existing=input.value ? jalaliToISO(input.value) : iso(new Date());
+  const p=jalParts(existing || iso(new Date())); calYear=p.y; calMonth=p.m;
+  drawCalendar();
+}
+function drawCalendar() {
+  let el=document.getElementById('jalali-picker');
+  if(!el){el=document.createElement('div');el.id='jalali-picker';el.className='calendar-backdrop';document.body.appendChild(el);}
+  const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+  const first=jalaliToISO(`${calYear}/${calMonth}/1`);
+  const next=calMonth===12?jalaliToISO(`${calYear+1}/1/1`):jalaliToISO(`${calYear}/${calMonth+1}/1`);
+  const count=Math.round((new Date(next+'T12:00:00')-new Date(first+'T12:00:00'))/86400000);
+  const offset=(new Date(first+'T12:00:00').getDay()+1)%7;
+  const selected=calTarget?.value ? jalaliToISO(calTarget.value) : '';
+  let cells='';
+  for(let i=0;i<offset;i++) cells+='<span class="cal-empty"></span>';
+  for(let d=1;d<=count;d++){
+    const isoDay=jalaliToISO(`${calYear}/${calMonth}/${d}`);
+    cells+=`<button type="button" class="cal-day ${isoDay===selected?'selected':''}" data-calday="${d}">${FA(d)}</button>`;
+  }
+  el.innerHTML=`<div class="calendar-panel" role="dialog" aria-label="انتخاب تاریخ شمسی">
+    <div class="cal-head"><button type="button" data-cal="prev" aria-label="ماه قبل">‹</button><b>${months[calMonth-1]} ${FA(calYear)}</b><button type="button" data-cal="next" aria-label="ماه بعد">›</button></div>
+    <div class="cal-grid cal-week">${['ش','ی','د','س','چ','پ','ج'].map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="cal-grid">${cells}</div><div class="cal-foot"><button type="button" class="btn" data-cal="today">امروز</button><button type="button" class="btn" data-cal="close">بستن</button></div></div>`;
+  el.classList.add('show');
+}
+document.addEventListener('click',e=>{
+  const backupAction=e.target.closest('[data-act="backup-export"],[data-act="backup-import"]');
+  if(backupAction){e.preventDefault();e.stopImmediatePropagation();if(backupAction.dataset.act==='backup-import'){document.getElementById('backup-file')?.click();}else{try{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='avengers-study-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(err){alert('ساخت فایل پشتیبان ممکن نشد.');}}return;}
+  const open=e.target.closest('[data-act="cal-open"]');
+  if(open){e.preventDefault();e.stopImmediatePropagation();openCalendar(open.dataset.target);return;}
+  const c=e.target.closest('[data-cal]');
+  if(c){e.preventDefault();e.stopImmediatePropagation();const a=c.dataset.cal;if(a==='close'){document.getElementById('jalali-picker')?.classList.remove('show');return;}if(a==='today'){calTarget.value=faDate(iso(new Date()));}else{calMonth+=a==='next'?1:-1;if(calMonth>12){calMonth=1;calYear++;}if(calMonth<1){calMonth=12;calYear--; }drawCalendar();return;}calTarget.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('jalali-picker')?.classList.remove('show');return;}
+  const day=e.target.closest('[data-calday]');
+  if(day){e.preventDefault();e.stopImmediatePropagation();const isoDay=jalaliToISO(`${calYear}/${calMonth}/${day.dataset.calday}`);calTarget.value=faDate(isoDay);calTarget.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('jalali-picker')?.classList.remove('show');return;}
+  if(e.target.id==='jalali-picker'){e.target.classList.remove('show');}
+},true);
+function updateCountdowns(){
+  const now=Date.now();
+  const upcoming=(data?.exams||[]).filter(x=>x.d && new Date(x.d+'T'+(x.time||'08:00')+':00').getTime()>=now).sort((a,b)=>new Date(a.d+'T'+(a.time||'08:00'))-new Date(b.d+'T'+(b.time||'08:00')))[0];
+  const next=document.querySelector('[data-next-exam]');
+  if(next){if(!upcoming)next.textContent='امتحانی ثبت نشده';else{const ms=new Date(upcoming.d+'T'+(upcoming.time||'08:00')+':00').getTime()-now;const dd=Math.floor(ms/86400000),hh=Math.floor(ms%86400000/3600000),mm=Math.floor(ms%3600000/60000);next.textContent=`${FA(dd)} روز · ${FA(hh)} ساعت · ${FA(mm)} دقیقه`;}}
+  (data?.exams||[]).forEach(x=>{
+    const el=document.querySelector(`[data-countdown="${x.id}"]`); if(!el)return;
+    if(!x.d){el.textContent='';return;}
+    const diff=new Date(x.d+'T'+(x.time||'08:00')+':00').getTime()-now;
+    if(diff<=-60000){el.textContent='امتحان برگزار شده';el.className='exam-countdown past';return;}
+    if(diff<=0){el.textContent='امتحان امروز است';el.className='exam-countdown today';return;}
+    const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000);
+    el.textContent=`⏳ ${FA(days)} روز · ${FA(hours)} ساعت · ${FA(mins)} دقیقه باقی‌مانده`;
+    el.className='exam-countdown '+(days<=3?'near':'');
+  });
+}
+
+function newPlan() {
+  const B = (s, x, t, m) => ({id: uid(), s, x, t, m}), R = (x, t, m) => B('استراحت', x, t, m);
+  const sm = (study, maz, tests) => [R('استراحت و ناهار', '14:10', 90), study, R('استراحت', '16:40', 20), maz, R('شام و استراحت', '19:00', 60), ...tests, R('استراحت و آماده‌شدن برای خواب', '21:00', 60)];
+  const tw = (study, maz, test) => [R('استراحت و ناهار', '13:15', 90), study, R('استراحت', '16:00', 30), maz, R('شام و استراحت', '18:30', 60), test];
+  const st = (s, x) => B(s, x, '15:40', 60), mz = x => B('ماز', x, '17:00', 120);
+  return [
+    sm(st('ریاضی', 'مطالعه درس‌های مدرسه (به‌خصوص ریاضی)'), mz('جلسه ماز فیزیک'), [B('جغرافیا', 'مرور جغرافیا', '20:00', 20), B('سایر', 'تمرین و تست از مباحث مطالعه‌شده', '20:20', 40)]),
+    sm(st('زیست', 'مطالعه زیست مدرسه'), mz('جلسه ماز زیست'), [B('زیست', 'تست زیست', '20:00', 35), B('سایر', 'بررسی و تحلیل سؤالات اشتباه و نکات ضعف', '20:35', 25)]),
+    sm(st('ریاضی', 'مطالعه ریاضی و فارسی مدرسه'), mz('جلسه ماز شیمی'), [B('سایر', 'تمرین و تست', '20:00', 60)]),
+    tw(B('شیمی', 'مطالعه شیمی مدرسه', '14:45', 75), B('ماز', 'جلسه ماز ریاضی', '16:30', 120), B('فیزیک', 'تست فیزیک', '19:30', 60)),
+    tw(B('زبان', 'مرور زبان و درس‌های سبک مدرسه', '14:45', 75), B('ماز', 'جلسه ماز (زیست یا جبران عقب‌ماندگی یکی از درس‌ها)', '16:30', 120), B('سایر', 'مرور مطالب هفته', '19:30', 60)),
+    [B('زیست', 'مطالعه عمیق زیست', '10:30', 90), R('استراحت', '12:00', 30), B('ماز', 'جلسه ماز', '12:30', 120), R('ناهار و استراحت', '14:30', 90), B('زیست', 'تست زیست', '16:00', 60), B('ریاضی', 'ریاضی یا فیزیک', '17:15', 60)],
+    [B('سایر', 'مرور مطالب هفته', '10:30', 60), R('استراحت', '11:30', 30), B('ماز', 'جلسه ماز', '12:00', 120), R('استراحت و تفریح (بعدازظهر)', '14:00', 240), B('سایر', 'تست ترکیبی یا جبران عقب‌ماندگی', '18:00', 60), B('سایر', 'آماده‌سازی هفته بعد', '19:00', 30)]
+  ];
+}
+function starter() { return {goal: {name: '', date: ''}, days: newPlan(), done: {}, scores: [], log: {}, exams: [], ver: 2}; }
+function migrate(d) {
+  if (!d) return d; d.exams = d.exams || [];
+  if ((d.ver || 1) < 2) { d.oldDays = d.days; d.days = newPlan(); d.ver = 2; if (canEdit) setTimeout(save, 0); }
+  return d;
+}
+function weekStart() { return new Date(wk() + 'T00:00:00'); }
+function examDate(x) { if (x.d) return new Date(x.d + 'T' + (x.time || '08:00') + ':00'); const t = new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate() + (((x.day ?? 0) - todayIdx() + 7) % 7)); return t; }
+const examLeft = x => Math.ceil((examDate(x).getTime() - Date.now()) / 864e5);
+const leftTxt = n => n < 0 ? 'گذشته' : n === 0 ? 'امروز' : n === 1 ? 'فردا' : FA(n) + ' روز دیگر';
+function dayExams(i) {
+  const s0 = weekStart(), e0 = new Date(s0); e0.setDate(e0.getDate() + 7);
+  return (data.exams || []).filter(x => { if (!x.d) return x.day === i; const d = examDate(x); return d >= s0 && d < e0 && (d.getDay() + 1) % 7 === i; });
+}
+function save() {
+  lastLocal = Date.now();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem('study-plan-data-v2', JSON.stringify(data));
+      lastLocal = Date.now();
+    } catch (e) {
+      console.error('ذخیره‌سازی انجام نشد:', e);
+      alert('ذخیره‌سازی اطلاعات انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.');
+    }
+  }, 250);
+}
+const isDone = id => !!(data.done[wk()] || {})[id];
+function setDone(id, v) {
+  const w = wk(); data.done[w] = data.done[w] || {};
+  if (v) data.done[w][id] = 1; else delete data.done[w][id];
+  Object.keys(data.done).sort().slice(0, -6).forEach(k => delete data.done[k]);
+  save();
+}
+function addLog(s, min) {
+  if (min < 1) return; const k = iso(new Date());
+  data.log[k] = data.log[k] || {}; data.log[k][s] = (data.log[k][s] || 0) + min; save();
+}
+function weekLog() {
+  const out = {}; const start = new Date(wk() + 'T00:00:00');
+  for (let i = 0; i < 7; i++) { const d = new Date(start); d.setDate(d.getDate() + i);
+    const l = data.log[iso(d)]; if (l) for (const s in l) out[s] = (out[s] || 0) + l[s]; }
+  return out;
+}
+const fmtMin = m => m >= 60 ? FA(Math.floor(m/60)) + ' ساعت' + (m % 60 ? ' و ' + FA(m % 60) + ' دقیقه' : '') : FA(m) + ' دقیقه';
+
+/* ---------- timer ---------- */
+function beep() {
+  try { ac = ac || new AudioContext(); [0, .35, .7].forEach(t => { const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = 880; g.gain.value = .25; o.connect(g); g.connect(ac.destination); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .2); });
+    navigator.vibrate?.([300, 150, 300]); } catch (e) {}
+}
+function finish() {
+  T.run = false; addLog(T.subj, Math.round(T.total / 60000));
+  if (T.task) { setDone(T.task, true); T.task = null; }
+  T.rem = T.total; beep(); render();
+}
+function paintTimer() {
+  const s = Math.ceil(T.rem / 1000), el = $('#big'); const txt = FA(pad(Math.floor(s/60)) + ':' + pad(s % 60));
+  if (el) { el.textContent = txt; $('#tbar').style.width = (100 - T.rem / T.total * 100) + '%'; }
+  document.title = T.run ? txt + ' · AVENGERS STUDY COMMAND CENTER' : 'AVENGERS STUDY COMMAND CENTER';
+}
+setInterval(() => { if (!T.run) return; const left = T.end - Date.now(); if (left <= 0) finish(); else { T.rem = left; paintTimer(); } }, 1000);
+
+/* ---------- views ---------- */
+function header() {
+  const all = data.days.flat().filter(t => !isRest(t)), done = all.filter(t => isDone(t.id)).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
+  let g = '<button class="goal" data-act="goal">⏳ شمارنده</button>';
+  if (data.goal.date) { const d = Math.ceil((new Date(data.goal.date + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5);
+    g = `<button class="goal" data-act="goal">${d >= 0 ? FA(d) + ' روز تا ' : 'گذشته: '}${esc(data.goal.name || 'هدف')}</button>`; }
+  return `<div class="card"><div class="top"><div><h1>AVENGERS STUDY COMMAND CENTER</h1><div class="hero-subtitle">مرکز فرماندهی مطالعه · کاپیتان آمریکا، رهبر مأموریت</div><div class="muted">${faFullDate(new Date())}</div></div>${g}</div>
+  <div class="squad-heading"><span>THE AVENGERS COMMAND</span><i>۶ قهرمان · یک مأموریت</i></div><div class="hero-squad" aria-label="تیم قهرمانان">
+    <div class="hero-unit hero-captain"><span class="hero-icon">🛡</span><b>کاپیتان آمریکا</b><small>سپر · رهبری و امید</small></div>
+    <div class="hero-unit hero-loki"><span class="hero-icon">ᛟ</span><b>لوکی</b><small>عصا · نبوغ و فریب</small></div>
+    <div class="hero-unit hero-thor"><span class="hero-icon">ϟ</span><b>ثور</b><small>میولنیر · قدرت و رعد</small></div>
+    <div class="hero-unit hero-doom"><span class="hero-icon">♜</span><b>دکتر دووم</b><small>زره · دانش و اقتدار</small></div>
+    <div class="hero-unit hero-daredevil"><span class="hero-icon">D</span><b>دردویل</b><small>DD · شجاعت و تمرکز</small></div>
+    <div class="hero-unit hero-punisher"><span class="hero-icon">✕</span><b>پانیشر</b><small>جمجمه · انضباط</small></div>
+  </div>
+  <div class="bar"><i style="width:${pct}%"></i></div><div class="muted" style="margin-top:4px">مأموریت‌های این هفته: ${FA(done)} از ${FA(all.length)} انجام شد (${FA(pct)}٪)</div><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip" style="color:#ffd166;background:#ffd16626">درجه: ${pct === 100 ? 'قهرمان هفته' : pct >= 80 ? 'فرمانده' : pct >= 50 ? 'کاپیتان' : pct >= 25 ? 'سرباز' : 'تازه‌کار'}</span><span style="font-size:12px;color:#cfd9f5">${pct === 100 ? 'مأموریت هفته کامل شد؛ استراحتت حق‌ته!' : pct >= 50 ? 'نزدیکی! مأموریت هفته را تمام کن.' : pct > 0 ? 'خوب شروع کردی؛ ادامه بده.' : 'اولین مأموریت منتظر توست، قهرمان.'}</span></div></div></div>`;
+}
+function examsCol() {
+  const list = [...data.exams].sort((a, b) => { const la = examLeft(a), lb = examLeft(b); return (la < 0) - (lb < 0) || la - lb; });
+  let h = '<div class="card"><div class="top"><b>⭐ امتحانات (نبردهای پیش رو)</b>' + (editing ? '<button class="btn" data-act="exadd">+ امتحان جدید</button>' : '') + '</div>';
+  if (!list.length) h += '<div class="muted" style="margin-top:8px">امتحانی ثبت نشده. «ویرایش برنامه» را بزنید و امتحان اضافه کنید.</div>';
+  list.forEach(x => {
+    const l = examLeft(x), dd = examDate(x), di = (dd.getDay() + 1) % 7;
+    if (editing) h += `<div class="ex" data-ex="${x.id}" id="exam-${x.id}"><div class="row" style="margin-top:0"><select data-ek="day">${DAYS.map((n, k) => `<option value="${k}" ${k === (x.day ?? di) ? 'selected' : ''}>${n}</option>`).join('')}</select><input type="text" class="jalali-date" data-ek="d" value="${x.d ? faDate(x.d) : ''}" placeholder="تاریخ شمسی" readonly><button class="btn" type="button" data-act="cal-open" data-target="exam-${x.id}">تقویم</button><button class="btn x" data-act="exdel" data-id="${x.id}">حذف</button></div><input type="text" data-ek="s" placeholder="نام درس" value="${esc(x.s)}" style="width:100%;margin-top:8px"><input type="time" data-ek="time" value="${esc(x.time || '08:00')}" aria-label="ساعت امتحان"><input type="text" data-ek="r" placeholder="محدوده (فصل، گفتار، صفحات…)" value="${esc(x.r)}" style="width:100%;margin-top:8px"></div>`;
+    else h += `<div class="ex ${l >= 0 && l <= 2 ? 'soon' : ''} ${l < 0 ? 'past' : ''}"><div class="top"><b>${esc(x.s) || '—'}</b><span class="chip" style="color:#e4572e;background:#e4572e26">${leftTxt(l)}</span></div><div class="exam-countdown" data-countdown="${x.id}"></div>${x.r ? `<div class="muted">${esc(x.r)}</div>` : ''}<div class="muted">${DAYS[di]}${x.d ? ' · ' + faShortDate(x.d) : ''}</div></div>`;
+  });
+  return h + '</div>';
+}
+function planView() {
+  const tasks = [...data.days[sel]].sort((a, b) => a.t.localeCompare(b.t));
+  let top = '', L = '';
+  if (editing) top += `<div class="card"><b>شمارنده</b><div class="row"><input type="text" id="gn" placeholder="مثلاً امتحانات نوبت اول" value="${esc(data.goal.name)}"><input type="text" id="gd" class="jalali-date" value="${data.goal.date ? faDate(data.goal.date) : ''}" placeholder="تاریخ شمسی هدف" readonly><button class="btn" type="button" data-act="cal-open" data-target="gd">تقویم</button></div><div class="muted" style="margin-top:6px">انتخاب تاریخ بر اساس تقویم هجری شمسی</div></div>`;
+  L += '<div class="days">' + DAYS.map((n, i) => { const t = data.days[i].filter(x => !isRest(x)), d = t.filter(x => isDone(x.id)).length;
+    return `<button class="day ${i === sel ? 'on' : ''} ${i === todayIdx() ? 'today' : ''}" data-act="day" data-i="${i}"><b><span class="fn">${n}</span><span class="sn">${'شیدسچپج'[i]}</span></b>${FA(d)}/${FA(t.length)}${dayExams(i).length ? ' 📝' : ''}</button>`; }).join('') + '</div>';
+  const de = dayExams(sel);
+  if (de.length) L += `<div class="card banner">📝 <b>امتحان ${DAYS[sel]}:</b> ${de.map(x => esc(x.s || '—') + (x.r ? ' (' + esc(x.r) + ')' : '')).join('، ')}<div class="muted">روز امتحان: به‌جای ماز، مرور امتحان را در اولویت بگذار.</div></div>`;
+  L += `<div class="card ${editing ? 'edit' : ''}">`;
+  if (!tasks.length) L += '<div class="muted center" style="padding:16px">برای این روز کاری نیست.</div>';
+  tasks.forEach(t => {
+    const end = (() => { const [a, b] = t.t.split(':').map(Number), m = a*60 + b + (+t.m || 0); return pad(Math.floor(m/60) % 24) + ':' + pad(m % 60); })();
+    if (editing) L += `<div class="task" data-id="${t.id}" style="--c:${SUBJ[t.s] || '#888'}"><select data-k="s">${opts(t.s)}</select><input type="time" data-k="t" value="${esc(t.t)}"><input type="text" inputmode="numeric" data-k="m" value="${esc(t.m)}" style="width:70px" placeholder="دقیقه"><button class="btn x" data-act="del" data-id="${t.id}">✕</button><input type="text" data-k="x" value="${esc(t.x)}" placeholder="چه کاری؟ (مثلاً فصل ۲ و تست)"></div>`;
+    else L += `<div class="task ${isRest(t) ? 'rest' : isDone(t.id) ? 'done' : ''}" style="--c:${SUBJ[t.s] || '#888'}"><button class="chk" data-act="tick" data-id="${t.id}">★</button><div class="tm">${FA(t.t)}<br>تا ${FA(end)}</div><div class="tb"><span class="chip" style="color:${SUBJ[t.s] || '#888'};background:${SUBJ[t.s] || '#888'}26">${esc(t.s)}</span> ${esc(t.x)}<div class="muted">${FA(t.m)} دقیقه</div></div><button class="play" data-act="play" data-id="${t.id}">▶</button></div>`;
+  });
+  L += '</div><div class="row">';
+  if (editing) L += '<button class="btn" data-act="add">+ کار جدید</button>';
+  L += `<button class="btn ${editing ? 'pri' : ''}" data-act="edit">${editing ? '✓ پایان ویرایش' : '✎ ویرایش برنامه'}</button></div>`;
+  return top + `<div class="cols"><div>${L}</div><div>${examsCol()}</div></div>`;
+}
+function timerView() {
+  const wl = weekLog(), tot = Object.values(wl).reduce((a, b) => a + b, 0), mx = Math.max(1, ...Object.values(wl));
+  const today = Object.values(data.log[iso(new Date())] || {}).reduce((a, b) => a + b, 0);
+  return `<div class="card center"><select id="tsub" data-act="tsub">${opts(T.subj)}</select>
+  <div class="big" id="big"></div><div class="bar"><i id="tbar"></i></div>
+  <div class="row" style="justify-content:center">${[25, 45, 50, 60].map(m => `<button class="btn" data-act="preset" data-m="${m}">${FA(m)}</button>`).join('')}<input type="text" id="cm" inputmode="numeric" placeholder="دقیقه" style="width:70px"><button class="btn" data-act="custom">تنظیم</button></div>
+  <div class="row" style="justify-content:center"><button class="btn pri" data-act="tstart">${T.run ? 'توقف' : 'شروع'}</button><button class="btn" data-act="treset">ریست</button><button class="btn" data-act="tlog">ثبت زمان خوانده‌شده</button></div></div>
+  <div class="card"><b>مطالعه‌ی ثبت‌شده</b><div class="muted">امروز: ${fmtMin(today)} · این هفته: ${fmtMin(tot)}</div>
+  ${Object.entries(wl).map(([s, m]) => `<div class="sb"><span class="chip" style="color:${SUBJ[s] || '#888'};background:${SUBJ[s] || '#888'}26;min-width:64px;text-align:center">${esc(s)}</span><div class="bar"><i style="width:${m / mx * 100}%;background:${SUBJ[s] || '#888'}"></i></div><span>${fmtMin(m)}</span></div>`).join('')}</div>`;
+}
+function chart() {
+  const sc = data.scores; if (!sc.length) return '<div class="muted center" style="padding:20px">هنوز نمره‌ای ثبت نشده.</div>';
+  const dates = [...new Set(sc.map(x => x.d))].sort(), W = 320, H = 190, L = 26, R = 8, T0 = 10, B = 24, w = W - L - R, h = H - T0 - B;
+  const X = d => L + (dates.length == 1 ? w / 2 : dates.indexOf(d) * w / (dates.length - 1)), Y = v => T0 + h - v / 20 * h;
+  const sd = d => faShortDate(d);
+  let g = ''; [0, 5, 10, 15, 20].forEach(v => g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 4}" y="${Y(v) + 3}" text-anchor="end">${FA(v)}</text>`);
+  g += `<text class="ax" x="${L}" y="${H - 6}">${sd(dates[0])}</text>` + (dates.length > 1 ? `<text class="ax" x="${W - R}" y="${H - 6}" text-anchor="end">${sd(dates[dates.length - 1])}</text>` : '');
+  const subs = [...new Set(sc.map(x => x.s))]; let lines = '', lg = '';
+  subs.forEach(s => { const pts = sc.filter(x => x.s == s).sort((a, b) => a.d.localeCompare(b.d)), c = SUBJ[s] || '#888';
+    if (pts.length > 1) lines += `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.map(p => X(p.d) + ',' + Y(p.v)).join(' ')}"/>`;
+    pts.forEach(p => lines += `<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="4" fill="${c}"/>`);
+    lg += `<span class="chip" style="color:${c};background:${c}26">${esc(s)} · میانگین ${FA((pts.reduce((a, p) => a + p.v, 0) / pts.length).toFixed(1))}</span>`; });
+  return `<svg viewBox="0 0 ${W} ${H}">${g}${lines}</svg><div class="lg">${lg}</div>`;
+}
+function scoresView() {
+  const list = [...data.scores].sort((a, b) => b.d.localeCompare(a.d)).slice(0, 10);
+  return `<div class="card"><b>نمودار نمرات (از ۲۰)</b>${chart()}</div>
+  <div class="card"><b>ثبت نمره</b><div class="row"><select id="ss">${opts('ریاضی')}</select><input type="text" id="sv" inputmode="decimal" placeholder="نمره" style="width:80px"><input type="text" id="sl" placeholder="عنوان (اختیاری)" style="flex:1"><button class="btn pri" data-act="sadd">ثبت</button></div></div>
+  <div class="card"><b>آخرین نمره‌ها</b>${list.map(x => `<div class="ent"><span class="chip" style="color:${SUBJ[x.s] || '#888'};background:${SUBJ[x.s] || '#888'}26">${esc(x.s)}</span><b>${FA(x.v)}</b><span class="muted" style="flex:1">${esc(x.l)} · ${faShortDate(x.d)}</span><button class="btn x" data-act="sdel" data-id="${x.id}">✕</button></div>`).join('') || '<div class="muted">—</div>'}</div>`;
+}
+function render() {
+  const savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  const app = $('#app');
+  $('#nav').innerHTML = [['plan', '🛡 مأموریت‌ها'], ['timer', '⚡ اتاق تمرین'], ['scores', '📈 گزارش نمرات']].map(([k, n]) => `<button data-act="tab" data-t="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('');
+  if (!data) { app.innerHTML = `<div class="card center"><div class="muted">${loaded ? 'هنوز برنامه‌ای ساخته نشده.' : 'در حال بارگذاری…'}</div>${loaded && canEdit ? '<div class="row" style="justify-content:center"><button class="btn pri" data-act="seed">ساخت برنامه‌ی نمونه</button></div>' : ''}</div>`; return; }
+  app.className = tab === 'plan' ? 'wide' : '';
+  app.innerHTML = header() + (tab === 'plan' ? planView() : tab === 'timer' ? timerView() : scoresView());
+  const backup=document.createElement('div');backup.className='backup-tools';
+  backup.innerHTML='<button class="btn" type="button" data-act="backup-export">خروجی پشتیبان JSON</button><button class="btn" type="button" data-act="backup-import">بازیابی پشتیبان</button><input id="backup-file" type="file" accept="application/json,.json" hidden>';
+  app.insertBefore(backup,app.children[1]||null);
+  if (tab === 'plan') {
+    const upcoming=(data.exams||[]).filter(x=>x.d && new Date(x.d+'T'+(x.time||'08:00')+':00').getTime()>=Date.now()).sort((a,b)=>new Date(a.d+'T'+(a.time||'08:00'))-new Date(b.d+'T'+(b.time||'08:00')))[0];
+    if(upcoming){const box=document.createElement('div');box.className='next-exam';box.innerHTML=`<span class="next-label">الامتحان بعدی</span><b>${esc(upcoming.s||'امتحان')}</b><span>${faShortDate(upcoming.d)} · ${FA(upcoming.time||'08:00')}</span><strong data-next-exam></strong>`;app.insertBefore(box,app.children[1]||null);}
+  }
+  updateCountdowns();
+  if (tab === 'timer') paintTimer();
+  requestAnimationFrame(() => window.scrollTo(0, savedScrollY));
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'SELECT') return;
+  const a = b.dataset.act, D = b.dataset;
+  const find = id => data.days[sel].find(t => t.id === id);
+  if (a === 'seed') { data = starter(); save(); }
+  else if (a === 'tab') { tab = D.t; window.scrollTo(0, 0); }
+  else if (a === 'day') sel = +D.i;
+  else if (a === 'tick') setDone(D.id, !isDone(D.id));
+  else if (a === 'edit') { editing = !editing; if (!editing) { data.goal.name = $('#gn')?.value ?? data.goal.name; save(); } }
+  else if (a === 'goal') { tab = 'plan'; editing = true; }
+  else if (a === 'add') { const l = [...data.days[sel]].sort((x, y) => x.t.localeCompare(y.t)).pop(); let t = '15:00';
+    if (l) { const [h, m] = l.t.split(':').map(Number), s = h*60 + m + (+l.m || 0) + 10; t = pad(Math.floor(s/60) % 24) + ':' + pad(s % 60); }
+    data.days[sel].push({id: uid(), s: 'ریاضی', x: '', t, m: 50}); save(); }
+  else if (a === 'del') { data.days[sel] = data.days[sel].filter(t => t.id !== D.id); save(); }
+  else if (a === 'play') { const t = find(D.id); if (t) { T.total = T.rem = (+t.m || 25) * 60000; T.subj = t.s; T.task = t.id; T.run = true; T.end = Date.now() + T.rem; tab = 'timer'; } }
+  else if (a === 'preset' || a === 'custom') { if (T.run) return; const m = a === 'preset' ? +D.m : Math.min(300, Math.max(1, Math.round(+toEn($('#cm').value) || 0))); if (!m) return; T.total = T.rem = m * 60000; T.task = null; }
+  else if (a === 'tstart') { if (T.run) { T.rem = Math.max(0, T.end - Date.now()); T.run = false; } else { T.end = Date.now() + T.rem; T.run = true; } }
+  else if (a === 'treset') { T.run = false; T.rem = T.total; T.task = null; }
+  else if (a === 'tlog') { const el = Math.round((T.total - (T.run ? T.end - Date.now() : T.rem)) / 60000); T.run = false; addLog(T.subj, el); T.rem = T.total; T.task = null; }
+  else if (a === 'sadd') { const v = parseFloat(toEn($('#sv').value)); if (isNaN(v) || v < 0 || v > 20) { $('#sv').focus(); return; }
+    data.scores.push({id: uid(), s: $('#ss').value, v, l: $('#sl').value.trim(), d: iso(new Date())}); save(); }
+  else if (a === 'sdel') { data.scores = data.scores.filter(x => x.id !== D.id); save(); }
+  else if (a === 'exadd') { data.exams.push({id: uid(), s: '', r: '', d: '', day: sel, time:'08:00'}); save(); }
+  else if (a === 'exdel') { data.exams = data.exams.filter(x => x.id !== D.id); save(); }
+  render();
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'tsub') { T.subj = t.value; return; }
+  if (t.id === 'gn') { data.goal.name = t.value; save(); return; }
+  if (t.id === 'gd') { data.goal.date = jalaliToISO(t.value) || ''; save(); return; }
+  const ex = t.closest('[data-ex]');
+  if (ex && t.dataset.ek) { const o = data.exams.find(x => x.id === ex.dataset.ex); if (!o) return; const k = t.dataset.ek;
+    if (k === 'day') { o.day = +t.value; o.d = ''; } else { o[k] = k === 'd' ? (jalaliToISO(t.value) || '') : t.value; if (k === 'd' && o.d) o.day = (new Date(o.d + 'T12:00:00').getDay() + 1) % 7; }
+    if (k === 'day') ex.querySelector('[data-ek=d]').value = ''; if (k === 'd' && o.d) ex.querySelector('[data-ek=day]').value = o.day;
+    save(); return; }
+  const row = t.closest('[data-id]'); if (!row || !t.dataset.k) return;
+  const task = data.days[sel].find(x => x.id === row.dataset.id); if (!task) return;
+  task[t.dataset.k] = t.dataset.k === 'm' ? Math.max(1, Math.round(+toEn(t.value)) || 50) : t.value; save();
+});
+
+function init() {
+  try {
+    canEdit = true;
+    const saved = localStorage.getItem('study-plan-data-v2');
+    if (saved) {
+      data = migrate(JSON.parse(saved));
+    } else {
+      data = starter();
+      save();
+    }
+    loaded = true;
+    render();
+  } catch (e) {
+    console.error('خطا در بارگذاری برنامه:', e);
+    data = starter();
+    loaded = true;
+    render();
+    alert('اطلاعات قبلی از حافظه مرورگر خوانده نشد. یک برنامه جدید نمایش داده شد.');
+  }
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='backup-file'||!e.target.files?.[0])return;
+  const f=e.target.files[0], reader=new FileReader();
+  reader.onload=()=>{try{const imported=JSON.parse(reader.result);if(!imported||!Array.isArray(imported.days)||!Array.isArray(imported.scores)||!imported.done||!imported.log)throw new Error('ساختار فایل معتبر نیست');if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;data=imported;data.exams=data.exams||[];data.goal=data.goal||{name:'',date:''};data.ver=2;save();render();alert('بازیابی اطلاعات انجام شد.');}catch(err){alert('فایل پشتیبان معتبر نیست یا قابل خواندن نیست.');}finally{e.target.value='';}};
+  reader.readAsText(f);
+});
+init();
+setInterval(updateCountdowns, 60000);
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
