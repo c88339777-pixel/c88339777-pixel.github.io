@@ -12,6 +12,7 @@ fetch('films.json', { cache: 'no-store' }).then(r => r.json()).then(films => {
   const film = films.find(f => f.id === q.get('film'));
   if (film) return openRoom(film);
   let picked;
+  const say2 = () => $('picked').textContent = 'هنوز فیلمی اضافه نشده.';
   const pick = f => {
     picked = f;
     $('htitle').textContent = f.title; $('hdesc').textContent = f.desc || '';
@@ -23,11 +24,11 @@ fetch('films.json', { cache: 'no-store' }).then(r => r.json()).then(films => {
     const art = f.poster ? el('img', { src: f.poster, alt: '' }) : el('div', { className: 'art', textContent: '▶' });
     $('films').append(el('button', { className: 'poster', onclick: () => pick(f) }, art, el('b', { textContent: f.title })));
   }
-  for (const [n, name, info] of [[1, 'تک‌نفره', ['تماشای خصوصی']], [2, 'دو نفره', ['چت متنی', 'چت صوتی', 'پخش همزمان']], [4, 'چهار نفره', ['چت متنی', 'چت صوتی', 'پخش همزمان']]])
-    $('rooms').append(el('div', { className: 'card room' }, el('div', { className: 'seats', textContent: '●'.repeat(n) }),
-      el('h3', { textContent: 'اتاق ' + name }), el('ul', {}, ...info.map(t => el('li', { textContent: t }))),
-      el('button', { className: 'big', textContent: 'ساخت اتاق', onclick: () => {
-        if (!picked) return; location.hash = new URLSearchParams({ film: picked.id, size: n }); location.reload(); } })));
+  for (const [n, name, info] of [[1, 'یک نفره', 'تماشای اختصاصی'], [2, 'دو نفره', 'چت متنی • گفتگوی صوتی'], [4, 'چهار نفره', 'چت متنی • گفتگوی صوتی']])
+    $('rooms').append(el('button', { className: 'room r' + n, onclick: () => {
+        if (!picked) return say2(); location.hash = new URLSearchParams({ film: picked.id, size: n }); location.reload(); } },
+      el('span', { className: 'info' }, el('b', { textContent: 'اتاق ' + name }), el('small', { textContent: info }), el('em', { textContent: 'ساخت اتاق ‹' })),
+      el('span', { className: 'icon', textContent: String(n).replace(/\d/, d => '۰۱۲۳۴۵۶۷۸۹'[d]) })));
   if (films[0]) pick(films[0]);
 }).catch(() => $('films').textContent = 'فهرست فیلم‌ها بارگذاری نشد.');
 

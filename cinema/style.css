@@ -32,3 +32,14 @@ button:hover{filter:brightness(1.08)}button:active{transform:scale(.98)}button.b
 .poster{background:#141017;border:2px solid transparent}.poster.on{border-color:var(--a)}
 .hero{background:linear-gradient(transparent,#08070a 92%),var(--poster,none) center/cover,radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--a) 35%,transparent),transparent 55%),linear-gradient(160deg,#2b1408,#0d0a0c)}
 h2{border-right-color:var(--a)}.art{background:linear-gradient(160deg,#4a2008,#120e10)}
+/* buttons and room cards */
+button{border-radius:14px;padding:11px 18px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.actions button,.actions button.big{width:auto;font-size:15px;padding:12px 22px}
+button.ghost{background:#ffffff0d;border:1px solid #ffffff38;color:#fff}
+#rooms{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+button.room{--c:#f57c1f;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:right;padding:18px;margin:0;border-radius:20px;color:#fff;
+border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:linear-gradient(to left,#121014 35%,color-mix(in srgb,var(--c) 26%,#121014))}
+button.r2{--c:#ff9d3d}button.r4{--c:#e85a0c}
+.room .info{display:grid;gap:4px}.room b{font-size:19px}.room small{color:#c9c0b6;font-weight:400;font-size:13px}.room em{font-style:normal;color:var(--c);margin-top:6px}
+.room .icon{flex:none;width:74px;height:54px;display:grid;place-items:center;font-size:28px;border-radius:12px;background:var(--c);transform:rotate(-10deg);
+-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
