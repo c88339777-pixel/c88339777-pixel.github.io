@@ -1,0 +1,37 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدیریت</title><link rel="stylesheet" href="style.css"></head><body><main>
+<header><a class="logo" href="./">شب‌سینما</a></header>
+<div class="card"><h3>ورود مدیر</h3><input id="repo" dir="ltr" value="c88339777-pixel/c88339777-pixel.github.io"><input id="token" dir="ltr" type="password" placeholder="GitHub token"><button id="load">ورود</button></div>
+<div id="panel" hidden><div class="card"><h3>افزودن فیلم</h3><input id="t" placeholder="نام فیلم"><textarea id="d" placeholder="توضیح"></textarea><input id="u" dir="ltr" placeholder="لینک ویدیو (https، mp4، mkv یا m3u8)"><input id="p" dir="ltr" placeholder="لینک پوستر (اختیاری)"><button id="add">ذخیره</button></div><div id="list"></div></div>
+<p id="s"></p></main><script>
+const $ = id => document.getElementById(id); let films = [], sha;
+const say = t => $('s').textContent = t;
+const api = (opts = {}) => fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/cinema/films.json`, {
+  ...opts, cache: 'no-store', headers: { Authorization: 'Bearer ' + $('token').value.trim(), Accept: 'application/vnd.github+json' } })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+async function load() {
+  const f = await api(); sha = f.sha;
+  films = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+  $('panel').hidden = false; draw();
+}
+function draw() {
+  $('list').replaceChildren(...films.map(f => {
+    const d = document.createElement('div'); d.className = 'card'; d.textContent = f.title + ' ';
+    const b = document.createElement('button'); b.textContent = 'حذف';
+    b.onclick = () => confirm('حذف بشه؟') && save(films.filter(x => x !== f));
+    d.append(b); return d; }));
+}
+async function save(next) {
+  try {
+    const bytes = new TextEncoder().encode(JSON.stringify(next, null, 1));
+    const r = await api({ method: 'PUT', body: JSON.stringify({ message: 'update films', sha, content: btoa(String.fromCharCode(...bytes)) }) });
+    sha = r.content.sha; films = next; draw(); say('ذخیره شد. یکی دو دقیقه بعد روی سایت دیده می‌شه.'); return true;
+  } catch (e) { say('ذخیره نشد: ' + e.message); }
+}
+$('load').onclick = () => load().then(() => say(''), e => say('ورود ناموفق: ' + e.message));
+$('add').onclick = async () => {
+  const title = $('t').value.trim(), url = $('u').value.trim();
+  if (!title || !url.startsWith('https://')) return say('نام و لینک https لازمه.');
+  if (await save([...films, { id: Date.now().toString(36), title, desc: $('d').value.trim(), url, poster: $('p').value.trim() }]))
+    for (const i of ['t','d','u','p']) $(i).value = '';
+};
+</script></body></html>

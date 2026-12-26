@@ -1,0 +1,11 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شب‌سینما</title><link rel="stylesheet" href="style.css"></head><body><main>
+<header><a class="logo" href="./">شب‌سینما</a><a href="admin.html">مدیریت</a></header>
+<section id="home"><div class="hero"><h1>فیلم رو با هم ببینید</h1><p>اتاق خصوصی، پخش همزمان، چت متنی و صوتی</p></div><h2>فیلم‌ها</h2><div class="grid" id="films"></div>
+<h2>سؤالات متداول</h2><div class="card"><b>دوستم چطور وارد بشه؟</b><br>لینک دعوت اتاق رو براش بفرست. سازنده‌ی اتاق باید صفحه رو باز نگه داره.</div></section>
+<section id="room" hidden><h2 id="title"></h2><video id="v" controls playsinline></video><p id="status"></p>
+<button id="invite">کپی لینک دعوت</button> <button id="mic">روشن کردن میکروفون</button> <button id="sync" hidden>همگام شدن</button>
+<div class="card" id="chat"><div id="log"></div><form id="f"><input id="msg" placeholder="پیام…" autocomplete="off" maxlength="500"><button>ارسال</button></form></div><div id="audio"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1/dist/peerjs.min.js"></script>
+<script src="app.js"></script></body></html>
