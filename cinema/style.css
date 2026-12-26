@@ -25,3 +25,10 @@ h2{margin-top:36px;scroll-margin-top:90px;border-right:4px solid var(--b);paddin
 #loader{position:fixed;inset:0;z-index:9;background:#08070a;display:grid;place-content:center;justify-items:center;gap:14px;font-size:28px;animation:gone .4s 1.2s forwards}
 #loader i{width:36px;height:36px;border:3px solid #ffffff22;border-top-color:var(--a);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}@keyframes gone{to{opacity:0;visibility:hidden}}
+/* orange + natural buttons */
+:root{--a:#f57c1f}
+button{background:var(--a);color:#fff;font-weight:600;border-radius:8px;border:1px solid #ffffff1f;box-shadow:0 2px 8px #0006;transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.98)}button.big{font-size:16px;padding:10px}
+.poster{background:#141017;border:2px solid transparent}.poster.on{border-color:var(--a)}
+.hero{background:linear-gradient(transparent,#08070a 92%),var(--poster,none) center/cover,radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--a) 35%,transparent),transparent 55%),linear-gradient(160deg,#2b1408,#0d0a0c)}
+h2{border-right-color:var(--a)}.art{background:linear-gradient(160deg,#4a2008,#120e10)}
