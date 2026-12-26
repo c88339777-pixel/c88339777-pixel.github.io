@@ -1,7 +1,15 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شب‌سینما</title><link rel="stylesheet" href="style.css"></head><body><main>
-<header><a class="logo" href="./">شب‌سینما</a><a href="admin.html">مدیریت</a></header>
-<section id="home"><div class="hero"><h1>فیلم رو با هم ببینید</h1><p>اتاق خصوصی، پخش همزمان، چت متنی و صوتی</p></div><h2>فیلم‌ها</h2><div class="grid" id="films"></div>
-<h2>سؤالات متداول</h2><div class="card"><b>دوستم چطور وارد بشه؟</b><br>لینک دعوت اتاق رو براش بفرست. سازنده‌ی اتاق باید صفحه رو باز نگه داره.</div></section>
+<div id="loader"><b>شب‌سینما</b><i></i></div>
+<header><a class="logo" href="./">شب<em>سینما</em></a><nav><a data-go="films">فیلم‌ها</a><a data-go="rooms">اتاق‌ها</a><a data-go="faq">سؤالات</a><a href="admin.html">مدیریت</a></nav></header>
+<section id="home">
+<div class="hero" id="hero"><div><span class="tag">اکران خصوصی امشب</span><h1 id="htitle">شب‌سینما</h1><p id="hdesc"></p><button class="big" data-go="rooms">شروع تماشا</button></div></div>
+<h2 id="films-h">فیلم‌ها</h2><div class="grid" id="films"></div>
+<h2 id="rooms-h">اتاقت رو انتخاب کن</h2><p id="picked" class="muted"></p><div class="grid" id="rooms"></div>
+<h2 id="faq-h">سؤالات متداول</h2>
+<details class="card"><summary>دوستم چطور وارد بشه؟</summary>لینک دعوت اتاق رو براش بفرست.</details>
+<details class="card"><summary>پخش دست کیه؟</summary>سازنده‌ی اتاق؛ باید صفحه رو باز نگه داره.</details>
+<details class="card"><summary>صدا یا فیلم مشکل داره؟</summary>Chrome رو امتحان کن. فرمت mp4 از همه سازگارتره.</details>
+<footer>شب‌سینما · با هم ببینیم</footer></section>
 <section id="room" hidden><h2 id="title"></h2><video id="v" controls playsinline></video><p id="status"></p>
 <button id="invite">کپی لینک دعوت</button> <button id="mic">روشن کردن میکروفون</button> <button id="sync" hidden>همگام شدن</button>
 <div class="card" id="chat"><div id="log"></div><form id="f"><input id="msg" placeholder="پیام…" autocomplete="off" maxlength="500"><button>ارسال</button></form></div><div id="audio"></div></section>

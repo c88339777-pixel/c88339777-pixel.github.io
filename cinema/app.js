@@ -11,15 +11,24 @@ const send = (m, except) => conns.forEach(c => c !== except && c.open && c.send(
 fetch('films.json', { cache: 'no-store' }).then(r => r.json()).then(films => {
   const film = films.find(f => f.id === q.get('film'));
   if (film) return openRoom(film);
+  let picked;
+  const pick = f => {
+    picked = f;
+    $('htitle').textContent = f.title; $('hdesc').textContent = f.desc || '';
+    $('picked').textContent = 'فیلم انتخاب‌شده: ' + f.title;
+    $('hero').style.setProperty('--poster', f.poster ? `url(${JSON.stringify(f.poster)})` : 'none');
+    [...$('films').children].forEach((c, i) => c.classList.toggle('on', films[i] === f));
+  };
   for (const f of films) {
-    const card = el('div', { className: 'card' });
-    if (f.poster) card.append(el('img', { src: f.poster, alt: '' }));
-    card.append(el('h3', { textContent: f.title }), el('p', { textContent: f.desc || '' }));
-    for (const [n, label] of [[1, 'تنها'], [2, 'دو نفره'], [4, 'چهار نفره']])
-      card.append(el('button', { textContent: label, onclick: () => {
-        location.hash = new URLSearchParams({ film: f.id, size: n }); location.reload(); } }), ' ');
-    $('films').append(card);
+    const art = f.poster ? el('img', { src: f.poster, alt: '' }) : el('div', { className: 'art', textContent: '▶' });
+    $('films').append(el('button', { className: 'poster', onclick: () => pick(f) }, art, el('b', { textContent: f.title })));
   }
+  for (const [n, name, info] of [[1, 'تک‌نفره', ['تماشای خصوصی']], [2, 'دو نفره', ['چت متنی', 'چت صوتی', 'پخش همزمان']], [4, 'چهار نفره', ['چت متنی', 'چت صوتی', 'پخش همزمان']]])
+    $('rooms').append(el('div', { className: 'card room' }, el('div', { className: 'seats', textContent: '●'.repeat(n) }),
+      el('h3', { textContent: 'اتاق ' + name }), el('ul', {}, ...info.map(t => el('li', { textContent: t }))),
+      el('button', { className: 'big', textContent: 'ساخت اتاق', onclick: () => {
+        if (!picked) return; location.hash = new URLSearchParams({ film: picked.id, size: n }); location.reload(); } })));
+  if (films[0]) pick(films[0]);
 }).catch(() => $('films').textContent = 'فهرست فیلم‌ها بارگذاری نشد.');
 
 function openRoom(film) {
@@ -99,3 +108,5 @@ $('f').onsubmit = e => {
 };
 $('invite').onclick = () => navigator.clipboard.writeText(location.href).then(() => say('لینک کپی شد.'), () => say(location.href));
 window.onhashchange = () => location.reload();
+document.querySelectorAll('[data-go]').forEach(a => a.onclick = () => {
+  if ($('home').hidden) location.href = './'; else $(a.dataset.go + '-h').scrollIntoView({ behavior: 'smooth' }); });
